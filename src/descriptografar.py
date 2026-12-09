@@ -1,10 +1,4 @@
-"""
-descriptografar.py
 
-Reverte a simulacao de ransomware: le a chave salva em lab_chave.key
-e decifra os arquivos .cifrado dentro de lab/, restaurando os nomes
-e conteudos originais. So opera dentro de lab/.
-"""
 
 from pathlib import Path
 from cryptography.fernet import Fernet, InvalidToken
