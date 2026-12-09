@@ -1,0 +1,18 @@
+# Ambiente virtual
+.venv/
+
+# Cache do Python
+__pycache__/
+*.pyc
+
+# Chaves de criptografia (nunca publicar)
+*.key
+
+# Arquivos gerados pelo laboratório
+lab/*
+!lab/.gitkeep
+
+# Arquivos do sistema e do editor
+.vscode/
+Thumbs.db
+desktop.ini
