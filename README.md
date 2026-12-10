@@ -1,9 +1,9 @@
-# Simulacao educacional de keylogger
+# Simulacao educacional sobre keylogger e ransomware
 
-Projeto em Python para estudos sobre captura de eventos do teclado, registro de entradas e identificacao de comportamento suspeito em ambiente controlado.
+Projeto em Python para estudos defensivos sobre captura de eventos do teclado, criptografia simetrica e identificacao de comportamento suspeito em ambiente controlado.
 
 > [!IMPORTANT]
-> Utilize somente em equipamento proprio ou com autorizacao explicita. Nao capture senhas, mensagens privadas, dados pessoais ou informacoes confidenciais. Finalize os testes rapidamente e exclua os arquivos de log.
+> Utilize somente em equipamento proprio ou com autorizacao explicita. Nao capture senhas, mensagens privadas, dados pessoais ou informacoes confidenciais. Os exemplos de ransomware devem ser usados apenas em arquivos ficticios e isolados. Finalize os testes rapidamente e exclua logs, chaves e arquivos de teste.
 
 ## Objetivos
 
@@ -13,8 +13,11 @@ Este laboratorio permite observar:
 - registro de letras, numeros e simbolos;
 - diferenca entre teclas comuns e teclas especiais;
 - criacao de um arquivo de texto com entradas digitadas;
+- uso da biblioteca Fernet para criptografia simetrica;
+- alteracoes em arquivos dentro de um ambiente isolado;
 - sinais defensivos associados ao uso de listeners de teclado;
-- riscos de persistencia e exposicao de logs.
+- riscos de persistencia e exposicao de logs;
+- indicadores associados a scripts de criptografia maliciosa.
 
 ## Estrutura atual
 
@@ -23,9 +26,11 @@ simulacao-ransomware-keylogger/
 ├── KEYLOGGER/
 │   ├── keylogger.pyw
 │   └── Keylogger_email.py
+├── RANSOMWARE/
+│   ├── ransomware.py
+│   └── arquivos bacanudos.txt
 ├── .gitignore
-├── README.md
-└── log.txt
+└── README.md
 ```
 
 ### `KEYLOGGER/keylogger.pyw`
@@ -45,11 +50,21 @@ Versao experimental com tentativa de envio dos dados por email via SMTP. O codig
 
 Arquivo gerado durante os testes. Pode conter dados sensiveis e esta listado no `.gitignore`.
 
+### `RANSOMWARE/ransomware.py`
+
+Demonstracao simplificada de criptografia de arquivos com a biblioteca Fernet. O codigo gera uma chave local, criptografa arquivos encontrados no diretorio indicado e cria uma nota de resgate educativa.
+
+> [!WARNING]
+> A execucao desse modulo pode alterar permanentemente arquivos. Nao execute o programa no diretorio com dados reais. Use somente uma copia isolada de arquivos ficticios e mantenha uma copia segura de cada chave criada durante os testes.
+
+Chaves com a extensao `.key` e arquivos sensiveis de teste sao ignorados pelo Git.
+
 ## Requisitos
 
 - Windows
 - Python 3
 - Biblioteca `pynput`
+- Biblioteca `cryptography`
 
 ## Instalacao
 
@@ -59,7 +74,7 @@ Na raiz do projeto:
 python -m venv .venv
 .venv\Scripts\Activate.ps1
 python -m pip install --upgrade pip
-python -m pip install pynput
+python -m pip install pynput cryptography
 ```
 
 Para confirmar que o modulo foi instalado:
