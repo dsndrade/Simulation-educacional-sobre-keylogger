@@ -1,4 +1,4 @@
-# Simulacao educacional de keylogger
+# Simulacao educacional de keylogger e ransomware
 
 Projeto em Python para estudos sobre captura de eventos do teclado, registro de entradas e identificacao de comportamento suspeito em ambiente controlado.
 
