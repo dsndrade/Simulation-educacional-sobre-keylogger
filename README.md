@@ -28,6 +28,7 @@ simulacao-ransomware-keylogger/
 │   └── Keylogger_email.py
 ├── RANSOMWARE/
 │   ├── ransomware.py
+│   ├── descriptografar.py
 │   └── arquivos bacanudos.txt
 ├── .gitignore
 └── README.md
@@ -58,6 +59,24 @@ Demonstracao simplificada de criptografia de arquivos com a biblioteca Fernet. O
 > A execucao desse modulo pode alterar permanentemente arquivos. Nao execute o programa no diretorio com dados reais. Use somente uma copia isolada de arquivos ficticios e mantenha uma copia segura de cada chave criada durante os testes.
 
 Chaves com a extensao `.key` e arquivos sensiveis de teste sao ignorados pelo Git.
+
+### `RANSOMWARE/descriptografar.py`
+
+Script complementar que procura arquivos criptografados no diretorio informado e tenta descriptografa-los com a chave fornecida. Sem argumentos, ele usa a pasta `RANSOMWARE` e procura `chave.key` na raiz do projeto.
+
+Execucao com os caminhos padrao:
+
+```powershell
+python RANSOMWARE/descriptografar.py
+```
+
+Execucao informando o diretorio e a chave:
+
+```powershell
+python RANSOMWARE/descriptografar.py "RANSOMWARE" "chave.key"
+```
+
+O script ignora `ransomware.py`, `descriptografar.py`, arquivos `.key` e caches `.pyc`. A descriptografia falha com uma mensagem informativa quando o arquivo foi criptografado por outra chave.
 
 ## Requisitos
 
